@@ -33,19 +33,24 @@ The **Power BI Authoring MCP Server** brings Power BI semantic modeling capabili
 
 ## 📦 Installation
 
-The easiest way to install this MCP Server is by using the **Visual Studio Code extension** extension together with **GitHub Copilot**. However, you can also manually install it in any other MCP client.
-
 ### Visual Studio Code (Recommended)
 
-1. Install [Visual Studio Code](https://code.visualstudio.com/download).
-2. Install the [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) extension.
-3. Install the [**Power BI Authoring MCP** Visual Studio Code extension](https://aka.ms/powerbi-modeling-mcp-vscode).
-   
-	![vs code install](docs/img/vscode-extension-install.png)
+In [Visual Studio Code](https://code.visualstudio.com/download), select **Copilot** as the session target. You can install the local server directly without the Power BI extension or the Local harness.
 
-4. Open [GitHub Copilot chat](https://code.visualstudio.com/docs/copilot/chat/copilot-chat) and confirm the **powerbi-modeling-mcp** is available and selected.
-   
-	![vscode-mcp-tools](docs/img/vscode-mcp-tools.png)
+1. Open the Command Palette (`Ctrl+Shift+P`) and run **Chat: Open Customizations**.
+2. Select **Browse** and search for `powerbi-modeling-mcp`. Choose the local Power BI MCP server published by Microsoft, review its setup requirements, and select **Install**.
+
+**If Browse or Install is unavailable**, use **MCP: Add Server** instead:
+
+1. Install [Node.js](https://nodejs.org/en) on the machine where the agent runs so that `npx` is available.
+2. Run **MCP: Add Server** from the Command Palette. Choose **Command (stdio)** and enter `npx -y @microsoft/powerbi-modeling-mcp@latest --start`.
+3. Enter `powerbi-modeling-mcp` as the server ID. Choose **Global** > **Copilot Global** for personal use, or the workspace-root `.mcp.json` if offered for a shared project.
+
+**Verify the installation:** In **Agent Customizations** for the same Copilot session, select **MCP Servers**. Confirm that the Power BI server appears under the scope you chose and is enabled. If the server uses the npm package, [accept the EULA](#accept-the-eula) before using its modeling tools.
+
+The [Power BI Authoring MCP extension](https://aka.ms/powerbi-modeling-mcp-vscode) remains an option for existing Local harness users. For new installations, use one of the methods above.
+
+See [Discover and install existing customizations](https://code.visualstudio.com/docs/agent-customization/overview#_discover-and-install-existing-customizations-preview) and the [VS Code MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) for details.
 
 > [!NOTE] 
 > If you do not see **powerbi-modeling-mcp** in the available tool list, verify that the **MCP servers in Copilot** option is enabled in Copilot settings on GitHub.com. For enterprise accounts, this option is disabled by default and must be enabled by an administrator.
