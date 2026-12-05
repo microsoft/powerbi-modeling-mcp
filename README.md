@@ -40,7 +40,7 @@ In [Visual Studio Code](https://code.visualstudio.com/download), select **Copilo
 1. Open the Command Palette (`Ctrl+Shift+P`) and run **Chat: Open Customizations**.
 2. Select **Browse** and search for `powerbi-modeling-mcp`. Choose the local Power BI MCP server published by Microsoft, review its setup requirements, and select **Install**.
 
-**If Browse or Install is unavailable**, use **MCP: Add Server** instead:
+**If you can't find or install the server in Browse**, use **MCP: Add Server** instead:
 
 1. Install [Node.js](https://nodejs.org/en) on the machine where the agent runs so that `npx` is available.
 2. Run **MCP: Add Server** from the Command Palette. Choose **Command (stdio)** and enter `npx -y @microsoft/powerbi-modeling-mcp@latest --start`.
@@ -227,7 +227,9 @@ The MCP server supports several command line options and environment variables:
 | `PBI_MODELING_MCP_ALLOWED_CONNECTION_HOSTS` | | Comma-separated list of trusted custom hostnames that the MCP server can use for Analysis Services or Power BI XMLA connections. |
 | `PBI_MODELING_MCP_AUDIT_LOG_PATH`   |         | Overrides the default local audit log directory unless `--audit-log-path` is set. See [Local audit logs](TROUBLESHOOTING.md#local-audit-logs). |
 
-**For Visual Studio Code**, you can set the command line options and environment variables in the **User Settings**:
+**For a server added through Agent Customizations or MCP: Add Server**, open **Agent Customizations** > **MCP Servers** and select the server to edit its configuration. Use `args` for command-line options and `env` for environment variables.
+
+**For the Power BI Authoring MCP extension**, you can set the command line options and environment variables in the **User Settings**:
 
 Open **Visual Studio Code** [user settings](https://code.visualstudio.com/docs/configure/settings#_settings-editor) and search for `@ext:Microsoft.powerbi-modeling-mcp`.
 
