@@ -1,0 +1,18 @@
+{
+	"mcpServers": {
+		"powerbi-authoring-remote": {
+			"type": "http",
+			"url": "https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring"
+
+		},
+		"powerbi-authoring-local": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@microsoft/powerbi-modeling-mcp@latest",
+				"--start"				
+			]
+		}
+	}
+}
