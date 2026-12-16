@@ -73,6 +73,8 @@ If you need to trigger the authentication prompt again (for example, to switch a
 
 This will reset the session and prompt you to authenticate again on the next connection.
 
+**Note (Windows):** Interactive authentication uses the Windows Web Account Manager (WAM) broker by default and may sign in silently with your default Windows account after a restart. To switch accounts, ask your AI agent to reconnect with fresh authentication (clear credentials) to open the WAM account picker. If that does not work or you run into broker sign-in issues, set `POWERBI_MCP_ENABLE_BROKER` to `0` or `false` to use browser authentication instead, then restart the MCP server.
+
 ## Frequently Asked Questions
 
 **Question:** I’m unable to install the new version of the MCP server in Visual Studio Code. The installation hangs and never completes.
