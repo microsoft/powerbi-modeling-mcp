@@ -218,6 +218,7 @@ The MCP server supports several command line options and environment variables:
 | `AZURE_CLIENT_CERTIFICATE_PATH`     |         | Path to a PFX/PEM certificate file for the service principal. Required when `--authmode=serviceprincipal` and using certificate-based authentication instead of a client secret.                                                                    |
 | `AZURE_CLIENT_CERTIFICATE_PASSWORD` |         | Password for the certificate file, if the certificate is password-protected. Only used when `--authmode=serviceprincipal` with certificate-based authentication.                                                                                    |
 | `PBI_MODELING_MCP_TENANT_ID`        |         | Set to a Microsoft Entra tenant ID to authenticate to a specific tenant during interactive authentication. If unset or empty, the MCP server authenticates to the default tenant of the account. |
+| `POWERBI_MCP_ENABLE_BROKER`         | `true`  | Uses the Windows Web Account Manager (WAM) broker by default for interactive authentication on Windows. Set to `0` or `false` to use browser authentication instead. |
 | `PBI_MODELING_MCP_ACCEPT_EULA`      | `false` | Set to `true` to accept the EULA for unattended execution.                                                                                                                          |
 | `PBI_MODELING_MCP_ALLOWED_CONNECTION_HOSTS` | | Comma-separated list of trusted custom hostnames that the MCP server can use for Analysis Services or Power BI XMLA connections. |
 | `PBI_MODELING_MCP_AUDIT_LOG_PATH`   |         | Overrides the default local audit log directory unless `--audit-log-path` is set. See [Local audit logs](TROUBLESHOOTING.md#local-audit-logs). |
@@ -244,6 +245,10 @@ Open **Visual Studio Code** [user settings](https://code.visualstudio.com/docs/c
 	}
 }
 ```
+
+### Windows broker authentication
+
+Interactive authentication uses the Windows Web Account Manager (WAM) broker by default on Windows. To use browser authentication instead, set `POWERBI_MCP_ENABLE_BROKER` to `0` or `false` and restart the MCP server.
 
 ### Local logs and configuration
 
